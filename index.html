@@ -1142,6 +1142,22 @@ footer.fin{padding-top:12px!important}
 #sndbtn[hidden]{display:none}
 #sndbtn.off{opacity:.65}
 #sndbtn.off::after{content:"";position:absolute;width:24px;height:1.5px;background:#3f5638;transform:rotate(-45deg)}
+
+/* ===== ROUND 45: one faint jali lattice from the hero to the footer ===== */
+:root{--weave:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23c9a46a' stroke-width='1' opacity='.13'%3E%3Cpath d='M24 2L46 24L24 46L2 24Z'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Cpath d='M0 0H8M0 0V8M48 0H40M48 0V8M0 48H8M0 48V40M48 48H40M48 48V40'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2' fill='%23c9a46a' opacity='.15'/%3E%3C/svg%3E")}
+body{background:var(--weave),
+  radial-gradient(ellipse 72% 30% at 50% 36%,#fff6cfaa,#fff6cf00 100%),
+  radial-gradient(ellipse 60% 24% at 0% 74%,#d3e3c280,#d3e3c200 100%),
+  radial-gradient(ellipse 60% 24% at 100% 70%,#cfe6e066,#cfe6e000 100%),
+  #f1f2dc;
+  background-size:48px 48px,100% 1100px,100% 1100px,100% 1100px,auto}
+#top{background:var(--weave),
+  radial-gradient(ellipse 70% 34% at 50% 34%,#fff6cf,#fff6cf00 70%),
+  radial-gradient(ellipse 60% 30% at 0% 62%,#d3e3c2cc,transparent 72%),
+  radial-gradient(ellipse 60% 30% at 100% 48%,#cfe6e0cc,transparent 72%),
+  linear-gradient(180deg,#e6eed8 0%,#f7f3df 28%,#fbf2e0 62%,#eef1da 82%,#fbf2e0 100%);
+  background-size:48px 48px,auto,auto,auto,auto}
+footer.fin{background:transparent}  /* the body lattice carries on behind it */
 </style>
 <script>
 /* a reload starts again from the top, not where the guest had scrolled to */
