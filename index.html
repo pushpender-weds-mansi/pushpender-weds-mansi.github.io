@@ -2154,7 +2154,7 @@ addEventListener("scroll",sweep,{passive:true}); addEventListener("resize",sweep
 })();
 </script>
 <script>
-/* Phere: red alta footprints climbing both sides, one pair for each of the seven vows */
+/* Phere: red alta footprints walking up both sides, a left and a right for each of the seven vows */
 (()=>{
   const sec=document.getElementById("ch-phere");
   if(!sec) return;
@@ -2177,19 +2177,22 @@ addEventListener("scroll",sweep,{passive:true}); addEventListener("resize",sweep
   /* the same shape in a quiet tone, marking where each step will land */
   const ghost=(()=>{ const c=document.createElement("canvas"); c.width=80; c.height=160; const q=c.getContext("2d");
     q.drawImage(foot,0,0); q.globalCompositeOperation="source-in"; q.fillStyle="#9c8f6c"; q.fillRect(0,0,80,160); return c; })();
-  let W=0,H=0,on=false,raf=0,last=0,show=[0,0,0,0,0,0,0];
+  let W=0,H=0,on=false,raf=0,last=0;
+  const show=Array(14).fill(0), age=Array(7).fill(0);   /* one fade per print, one clock per vow */
   const size=()=>{ const d=Math.min(devicePixelRatio||1,1.5); W=sec.clientWidth; H=sec.clientHeight; cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); draw(0); };
   function draw(dt){
     g.clearRect(0,0,W,H);
     const small=W<900, fw=small?11:23, fh=fw*2, inL=small?23:96, inR=small?23:66;
     const steps=still?7:Math.min(7,sec._st||0);
     for(let i=0;i<7;i++){
-      const want=i<steps?1:0;
-      show[i]=still?1:want?Math.min(1,show[i]+dt*3):Math.max(0,show[i]-dt*2.7);
-      const y=H*(.9-i*.128), v=show[i], press=1+(1-v)*.35, now=steps===i+1;
+      const want=i<steps;
+      age[i]=want?age[i]+dt:0;
+      /* the right foot waits half a beat (a vow lasts 1.2s), so the steps fall one at a time */
+      [0,.6].forEach((wait,j)=>{ const k=i*2+j; show[k]=still?1:want&&age[i]>=wait?Math.min(1,show[k]+dt*4):Math.max(0,show[k]-dt*2.7); });
+      const y=H*(.9-i*.128);
       for(const [x,side] of [[inL,1],[W-inR,-1]]){
-        for(const [dx,dy,mirror,late] of [[-.42,.34,false,0],[.42,-.34,true,.35]]){  /* left foot, then right a little higher */
-          const u=Math.max(0,Math.min(1,(v-late)/(1-late)));
+        for(const [dx,dy,mirror,j] of [[-.42,.34,false,0],[.42,-.34,true,1]]){  /* left foot, then right a little higher */
+          const u=show[i*2+j], press=1+(1-u)*.35, now=steps===i+1&&(age[i]>=.6?1:0)===j;
           g.save(); g.translate(x+dx*fw*(small?1.05:1.35), y+dy*fh); g.rotate(side*.07); if(mirror) g.scale(-1,1);
           g.globalAlpha=.26; g.drawImage(ghost,-fw/2,-fh/2,fw,fh); /* the path still to be walked */
           if(u>0){ g.globalAlpha=u*(now?.95:.72); if(now){ g.shadowColor="#ffc247aa"; g.shadowBlur=small?5:9; }
