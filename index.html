@@ -1137,6 +1137,11 @@ footer.fin{padding-top:12px!important}
 #ch-haldi .time{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;width:100%;max-width:480px}
 .dcode{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:.82em;color:#6d7048}
 .dcode i{width:13px;height:13px;border-radius:50%;background:#f7c22b;box-shadow:0 0 0 3px #f7c22b33}
+/* music on/off */
+#sndbtn{position:relative;padding:0}
+#sndbtn[hidden]{display:none}
+#sndbtn.off{opacity:.65}
+#sndbtn.off::after{content:"";position:absolute;width:24px;height:1.5px;background:#3f5638;transform:rotate(-45deg)}
 </style>
 <script>
 /* a reload starts again from the top, not where the guest had scrolled to */
@@ -1461,6 +1466,19 @@ function openGate(){
   setTimeout(()=>{ intro.classList.add("open"); document.body.classList.remove("locked"); },2400);
 }
 intro.addEventListener("click",openGate);
+
+/* ---------- Music: starts with the tap that opens the gates (phones block sound before a tap) ---------- */
+(()=>{
+  const song=new Audio("assets/audio/indian-love-music.m4a"); song.loop=true; song.preload="auto"; song.volume=.7;
+  const b=document.createElement("button"); b.id="sndbtn"; b.type="button"; b.hidden=true; document.querySelector(".fab").prepend(b);   /* sits just above the back-to-top arrow */
+  let off=false;
+  const paint=()=>{ const on=!song.paused; b.textContent=on?"♫":"♪"; b.classList.toggle("off",!on); b.setAttribute("aria-label",on?"Mute the music":"Play the music"); };
+  const play=()=>song.play().then(paint,paint);
+  song.addEventListener("play",paint); song.addEventListener("pause",paint);
+  intro.addEventListener("click",()=>{ if(!b.hidden)return; b.hidden=false; play(); });
+  b.addEventListener("click",()=>{ off=!song.paused; off?song.pause():play(); });
+  document.addEventListener("visibilitychange",()=>{ if(b.hidden||off)return; document.hidden?song.pause():play(); });
+})();
 
 /* ---------- Petals ---------- */
 (()=>{ const box=$("#petals"), cols=["#f4b9b2","#fde0dc","#fbd58b","#f9c9a6","#fff3d6"];
