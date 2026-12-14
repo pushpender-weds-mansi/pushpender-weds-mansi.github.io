@@ -1009,7 +1009,7 @@ body{background:
 footer.fin{background:linear-gradient(180deg,#fbf2e000 0,#fbf2e0 55%,#fbf2e0)}
 /* ===== ROUND 43: countdown sits just above the footer; the hero toran moves to the events section ===== */
 #events{--tw:max(100%,620px);--tv:max(100vw,620px)}
-#events.evs{padding-top:calc(var(--tv) * .09 + 100px);overflow:visible;overflow-x:clip}
+#events.evs{padding-top:calc(var(--tv) * .125 + 24px);overflow:visible;overflow-x:clip}
 #count{overflow:hidden;padding:56px 0 48px}
 
 /* ===== ROUND 44: the events header is a two day programme on a flower thread ===== */
@@ -1121,28 +1121,32 @@ footer.fin{padding-top:calc(var(--sg) / 2)!important}
 #wall .note{--nb:#fffaf0}
 /* sections a guest is not invited to */
 [hidden]{display:none!important}
+/* invitation message, below the hanging border and above "The celebrations" */
+#invite{position:relative;text-align:center;padding:0 24px 56px}
+#invite .gan{width:200px;height:auto;margin:0 auto 12px;display:block;filter:none}
+#invite .fh{font-family:'Tiro Devanagari Hindi',serif;font-size:1.3rem;letter-spacing:.04em;color:#56683a}
+#invite .fq{max-width:460px;margin:14px auto 0;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.55;color:#5e4640}
+@media (max-width:640px){#invite .fq{font-size:1.1rem}}
+/* less space above the closing block */
+footer.fin{padding-top:12px!important}
+/* line-art Ganesh ji on the gate plaque (painted version: assets/theme/ganesh.png) */
+#intro .plaque .gan{width:128px;height:auto;margin:0 auto 6px;filter:none}
+/* a little more room between the blessing cards and the rose separator */
+#blessings + .seam{margin-top:36px}
+/* Haldi dress code: one quiet line at the right of the time */
+#ch-haldi .time{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;width:100%;max-width:480px}
+.dcode{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:.82em;color:#6d7048}
+.dcode i{width:13px;height:13px;border-radius:50%;background:#f7c22b;box-shadow:0 0 0 3px #f7c22b33}
 </style>
+<script>
+/* a reload starts again from the top, not where the guest had scrolled to */
+history.scrollRestoration="manual";
+if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash)
+  history.replaceState(null,"",location.pathname+location.search);
+</script>
 </head>
 <body class="locked">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<!-- Lord Ganesha -->
-<symbol id="ganesha" viewBox="0 0 120 120">
-  <circle cx="60" cy="58" r="50" fill="#fff1cf" stroke="#f3d28b" stroke-width="2" stroke-dasharray="2 5"/>
-  <ellipse cx="29" cy="60" rx="20" ry="27" fill="#f2b98e"/><ellipse cx="29" cy="60" rx="12" ry="19" fill="#f9cfd0"/>
-  <ellipse cx="91" cy="60" rx="20" ry="27" fill="#f2b98e"/><ellipse cx="91" cy="60" rx="12" ry="19" fill="#f9cfd0"/>
-  <path d="M26 120 Q28 96 60 92 Q92 96 94 120Z" fill="#f8cfa6"/>
-  <path d="M38 98 Q60 122 82 98" stroke="#fbd58b" stroke-width="7" fill="none" stroke-dasharray="0.1 8.5" stroke-linecap="round"/>
-  <ellipse cx="60" cy="58" rx="29" ry="31" fill="#f8cfa6"/>
-  <path d="M34 42 Q60 4 86 42 Q60 30 34 42Z" fill="#fde2a4" stroke="#e4b565" stroke-width="1.5"/>
-  <circle cx="60" cy="14" r="4.5" fill="#f6a1b0" stroke="#e4b565"/><circle cx="46" cy="30" r="2.5" fill="#f6a1b0"/><circle cx="74" cy="30" r="2.5" fill="#f6a1b0"/>
-  <path d="M48 46 Q60 41 72 46M50 51 Q60 47 70 51" stroke="#f08aa0" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="60" cy="40" r="2.4" fill="#ef8d8d"/>
-  <path d="M45 58 Q51 63 57 58M63 58 Q69 63 75 58" stroke="#5a4147" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <circle cx="43" cy="68" r="5" fill="#f6a1b0" opacity=".4"/><circle cx="77" cy="68" r="5" fill="#f6a1b0" opacity=".4"/>
-  <path d="M60 62 L60 86 Q60 101 46 101 Q37 99 39 91" stroke="#e8a97d" stroke-width="17" fill="none" stroke-linecap="round"/>
-  <path d="M60 62 L60 86 Q60 101 46 101 Q37 99 39 91" stroke="#f8cfa6" stroke-width="14" fill="none" stroke-linecap="round"/>
-  <path d="M60 70 L60 86" stroke="#f2b98e" stroke-width="1.5"/>
-  <path d="M72 78 Q84 82 86 96 Q76 93 70 84Z" fill="#fffaf0" stroke="#e8d6b8" stroke-width="1.2"/>
-</symbol>
 <!-- Indian groom & bride caricature -->
 <symbol id="couple" viewBox="0 0 300 380">
   <!-- couple facing forward, hand in hand -->
@@ -1257,7 +1261,7 @@ footer.fin{padding-top:calc(var(--sg) / 2)!important}
   <div class="door l"><i class="art"></i><i class="arcg"></i><svg class="lot" viewBox="0 0 60 120"><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(-90 60 60)" fill="#fbd9e0" stroke="#e4b565" stroke-width="1"/><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(-60 60 60)" fill="#fbc3cd" stroke="#e4b565" stroke-width="1"/><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(-30 60 60)" fill="#f9b59a" stroke="#e4b565" stroke-width="1"/><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(0 60 60)" fill="#f6a1b0" stroke="#e4b565" stroke-width="1"/><circle cx="60" cy="60" r="9" fill="#fbd58b" stroke="#e4b565"/></svg><svg class="rng" viewBox="0 0 240 120"><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(180.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(210.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(240.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(270.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(300.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(330.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(360.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(180.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(210.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(240.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(270.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(300.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(330.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(360.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(180.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(210.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(240.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(270.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(300.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(330.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(360.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(180.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(210.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(240.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(270.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(300.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(330.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(360.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><circle cx="118.0" cy="120.0" r="3.2" fill="#e4b565"/><circle cx="122.2" cy="88.4" r="3.2" fill="#e4b565"/><circle cx="134.3" cy="59.0" r="3.2" fill="#e4b565"/><circle cx="153.7" cy="33.7" r="3.2" fill="#e4b565"/><circle cx="179.0" cy="14.3" r="3.2" fill="#e4b565"/><circle cx="208.4" cy="2.2" r="3.2" fill="#e4b565"/><circle cx="240.0" cy="-2.0" r="3.2" fill="#e4b565"/><circle cx="271.6" cy="2.2" r="3.2" fill="#e4b565"/><circle cx="301.0" cy="14.3" r="3.2" fill="#e4b565"/><circle cx="326.3" cy="33.7" r="3.2" fill="#e4b565"/><circle cx="345.7" cy="59.0" r="3.2" fill="#e4b565"/><circle cx="357.8" cy="88.4" r="3.2" fill="#e4b565"/><circle cx="362.0" cy="120.0" r="3.2" fill="#e4b565"/><path d="M240 120 m-14 0 a14 14 0 0 1 28 0Z" fill="#fff3d8" stroke="#e4b565"/></svg><svg class="dya" viewBox="0 0 30 34"><path class="flm" d="M15 12 Q8 4 15 -2 Q22 4 15 12Z" fill="#fbd58b"/><path d="M3 16 Q15 32 27 16Z" fill="#f3c06e" stroke="#d9a85a"/></svg></div>
   <div class="door r"><i class="art"></i><i class="arcg"></i><svg class="lot" viewBox="0 0 60 120"><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(-90 60 60)" fill="#fbd9e0" stroke="#e4b565" stroke-width="1"/><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(-60 60 60)" fill="#fbc3cd" stroke="#e4b565" stroke-width="1"/><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(-30 60 60)" fill="#f9b59a" stroke="#e4b565" stroke-width="1"/><ellipse cx="60" cy="32" rx="9" ry="30" transform="rotate(0 60 60)" fill="#f6a1b0" stroke="#e4b565" stroke-width="1"/><circle cx="60" cy="60" r="9" fill="#fbd58b" stroke="#e4b565"/></svg><svg class="rng" viewBox="0 0 240 120"><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(180.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(210.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(240.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(270.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(300.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(330.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="14.3" ry="39.6" transform="rotate(360.0 240 120) translate(0 -85.8)" fill="#fbd9e0" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(180.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(210.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(240.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(270.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(300.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(330.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="10.9" ry="30.2" transform="rotate(360.0 240 120) translate(0 -65.5)" fill="#fbc3cd" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(180.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(210.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(240.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(270.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(300.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(330.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="7.5" ry="20.9" transform="rotate(360.0 240 120) translate(0 -45.2)" fill="#fde2a4" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(180.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(210.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(240.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(270.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(300.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(330.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><ellipse cx="240" cy="120" rx="4.4" ry="12.2" transform="rotate(360.0 240 120) translate(0 -26.5)" fill="#f9b59a" stroke="#e4b565" stroke-width=".8" opacity=".95"/><circle cx="118.0" cy="120.0" r="3.2" fill="#e4b565"/><circle cx="122.2" cy="88.4" r="3.2" fill="#e4b565"/><circle cx="134.3" cy="59.0" r="3.2" fill="#e4b565"/><circle cx="153.7" cy="33.7" r="3.2" fill="#e4b565"/><circle cx="179.0" cy="14.3" r="3.2" fill="#e4b565"/><circle cx="208.4" cy="2.2" r="3.2" fill="#e4b565"/><circle cx="240.0" cy="-2.0" r="3.2" fill="#e4b565"/><circle cx="271.6" cy="2.2" r="3.2" fill="#e4b565"/><circle cx="301.0" cy="14.3" r="3.2" fill="#e4b565"/><circle cx="326.3" cy="33.7" r="3.2" fill="#e4b565"/><circle cx="345.7" cy="59.0" r="3.2" fill="#e4b565"/><circle cx="357.8" cy="88.4" r="3.2" fill="#e4b565"/><circle cx="362.0" cy="120.0" r="3.2" fill="#e4b565"/><path d="M240 120 m-14 0 a14 14 0 0 1 28 0Z" fill="#fff3d8" stroke="#e4b565"/></svg><svg class="dya" viewBox="0 0 30 34"><path class="flm" d="M15 12 Q8 4 15 -2 Q22 4 15 12Z" fill="#fbd58b"/><path d="M3 16 Q15 32 27 16Z" fill="#f3c06e" stroke="#d9a85a"/></svg></div>
   <button class="plaque" id="gateBtn" aria-label="Open the gates">
-    <svg class="gan" viewBox="0 0 120 120"><use href="#ganesha"/></svg>
+    <img class="gan" src="assets/theme/ganesh-line.png" alt="Lord Ganesha" width="640" height="529">
     <span class="hi">॥ श्री गणेशाय नमः ॥</span>
     <span class="eyebrow">You are cordially invited</span>
     <b>Mansi &amp; Pushpender</b>
@@ -1281,6 +1285,11 @@ footer.fin{padding-top:calc(var(--sg) / 2)!important}
 <!-- EVENTS -->
 <section id="events" class="evs">
   <i class="toran-art" aria-hidden="true"></i>
+  <div id="invite" class="rv">
+    <img class="gan" src="assets/theme/ganesh-line.png" alt="Lord Ganesha" width="640" height="529">
+    <p class="fh">सादर आमंत्रण</p>
+    <p class="fq">With joyful hearts, we warmly request the pleasure of your company.<br>Please join us and bless our new beginning — your presence will make our celebration complete.</p>
+  </div>
   <div class="wrap center rv prog">
     <p class="eyebrow">The celebrations</p>
     <h2 class="title">Our Wedding Events</h2>
@@ -1390,14 +1399,11 @@ footer.fin{padding-top:calc(var(--sg) / 2)!important}
 
 <footer class="fin">
   <i class="garden" aria-hidden="true"></i>
-  <svg class="gan" viewBox="0 0 120 120" aria-hidden="true"><use href="#ganesha"/></svg>
-  <p class="fh">सादर आमंत्रण</p>
-  <p class="fq">With joyful hearts, we warmly request the pleasure of your company.<br>Please join us and bless our new beginning — your presence will make our celebration complete.</p>
   <div class="fdiv"><span></span><i>❁</i><span></span></div>
   <div class="n">Mansi &amp; Pushpender</div>
   <p class="fd">The Heritage Grand</p>
   <a class="fbtn" href="#rsvp">Kindly RSVP</a>
-  <p class="fw">With love, the Rana families</p>
+  <p class="fw">With love, the Rana family</p>
   <p class="fh2">#PushpiKiMansi</p>
 </footer>
 
@@ -1420,6 +1426,14 @@ const CONFIG = {
    anyone who reads the page source can find everything. */
 const INVITE_CODES={"jfg8kd":"engagement","bajwpp":"haldi","98e8xj":"wedding"};
 const INVITED=new Set((new URLSearchParams(location.search).get("i")||"").toLowerCase().split(/[^a-z0-9]+/).map(c=>Object.hasOwn(INVITE_CODES,c)&&INVITE_CODES[c]).filter(Boolean));
+/* Bride's side: add this code to any link, e.g. ?i=98e8xj,w4kp9t
+   The invite then speaks for the Pal family and names the bride's parents first. */
+const BRIDE_CODE="w4kp9t";
+if((new URLSearchParams(location.search).get("i")||"").toLowerCase().split(/[^a-z0-9]+/).includes(BRIDE_CODE)){
+  const [groomParents,amp,brideParents]=document.querySelectorAll("#families .fam>div");
+  groomParents.parentNode.append(brideParents,amp,groomParents);
+  document.querySelectorAll("#rsvp .sub, footer.fin .fw").forEach(el=>el.textContent=el.textContent.replace("Rana","Pal"));
+}
 const GROUP={engagement:"engagement",sangeet:"engagement",haldi:"haldi",baraat:"wedding",varmala:"wedding",phere:"wedding",dinner:"wedding"};
 const ALL_EVENTS = [
   {id:"engagement", icon:"💍", day:"21", date:"2027-01-21", start:"20:00", end:"21:00", time:"8:00 PM", title:"Engagement", desc:"Two hearts, two rings and one promise.", venue:"The Heritage Grand"},
@@ -1460,7 +1474,7 @@ intro.addEventListener("click",openGate);
 /* ---------- Only what this guest is invited to ---------- */
 (()=>{
   const d=x=>new Date(x+"T00:00:00"), short=x=>d(x).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-  if(!EVENTS.length){ ["#events","#rsvp","#count",".fbtn"].forEach(q=>$(q).hidden=true); return; }
+  if(!EVENTS.length){ $("#events").before($("#invite")); ["#events","#rsvp","#count",".fbtn"].forEach(q=>$(q).hidden=true); return; }
   /* the headline date is the wedding if invited to it, otherwise their own celebration */
   const main=INVITED.has("wedding")?ALL_EVENTS.find(e=>e.id==="phere").date:DATES[DATES.length-1];
   $("#gateDate").textContent=main.split("-").reverse().join(" · ");
@@ -1625,12 +1639,12 @@ function ics(e){
   };
   const VOWS=["Nourish one another","Grow in strength","Share prosperity","Build happiness","Care for family","Walk in good health","Stay friends for life"];
   function sceneHTML(id){
-    if(id==="engagement")return `<img class="godart" src="assets/theme/engagement.jpg?v=2" alt="The groom placing an engagement ring on the bride's finger as family applaud" loading="lazy" width="799" height="1000">`;
+    if(id==="engagement")return `<img class="godart" src="assets/theme/engagement.jpg?v=4" alt="The groom placing an engagement ring on the bride's finger as family applaud" loading="lazy" width="799" height="1000">`;
     if(id==="haldi")return `<img class="godart" src="assets/theme/haldi.jpg" alt="The bride and groom in yellow, sitting in the haldi tub as family apply turmeric" loading="lazy" width="799" height="1000">`;
-    if(id==="sangeet")return `<img class="godart" src="assets/theme/sangeet.jpg?v=2" alt="The bride and groom dancing with family at the Sangeet" loading="lazy" width="799" height="1000">`;
+    if(id==="sangeet")return `<img class="godart" src="assets/theme/sangeet.jpg?v=4" alt="The bride and groom dancing with family at the Sangeet" loading="lazy" width="799" height="1000">`;
     if(id==="baraat")return `<img class="godart" src="assets/theme/baraat.jpg" alt="The groom arriving on a white mare with family dancing to the dhol" loading="lazy" width="799" height="1000">`;
     if(id==="varmala")return `<img class="godart" src="assets/theme/varmala.jpg" alt="The bride and groom exchanging garlands as family shower petals" loading="lazy" width="799" height="1000">`;
-    if(id==="phere")return `<img class="godart" src="assets/theme/phere.jpg" alt="The bride and groom taking the pheras around the sacred fire" loading="lazy" width="799" height="1000"><div class="steps">${[1,2,3,4,5,6,7].map(n=>`<span class="sd">${n}</span>`).join("")}</div><div class="vow" id="vow"></div>`;
+    if(id==="phere")return `<img class="godart" src="assets/theme/phere.jpg?v=5" alt="The bride and groom taking the pheras around the sacred fire" loading="lazy" width="799" height="1000"><div class="steps">${[1,2,3,4,5,6,7].map(n=>`<span class="sd">${n}</span>`).join("")}</div><div class="vow" id="vow"></div>`;
     if(id==="dinner")return `<img class="godart" src="assets/theme/dinner.jpg" alt="A wedding dinner feast with a thali, biryani and sweets" loading="lazy" width="799" height="1000">`;
   }
   /* ---- build chapters ---- */
@@ -1645,7 +1659,7 @@ function ics(e){
         <div class="eb rv">Chapter ${String(i+1).padStart(2,"0")}${DATES.length>1?" · "+(e.date===DATES[0]?"Day One":"Day Two"):""}</div>
         <p class="hi rv">${x.hi}</p>
         <h2 class="rv">${e.title}</h2>
-        <div class="time rv">${e.time}</div>
+        <div class="time rv">${e.time}${e.id==="haldi"?`<span class="dcode"><i aria-hidden="true"></i>Dress: shades of yellow</span>`:""}</div>
         <p class="story rv">${x.story}</p>
         <div class="facts rv"><div class="fact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c27580" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="1.4" fill="#c27580"/></svg><span><em>Date</em><b>${fmtDate(e.date)}</b></span></div><div class="fact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c27580" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span><em>Venue</em><b>${e.venue}</b></span></div></div>
         <div class="cacts rv"><a class="btn sm" target="_blank" rel="noopener" href="${mapsUrl(e.venue+", Britannia Chowk, New Delhi 110035")}">Directions</a><button class="btn sm" type="button" data-ics="${e.id}">+ Add to calendar</button></div>
@@ -1701,7 +1715,7 @@ function ics(e){
     sangeet:{enter:ch=>{if(!ch.beat)notes(ch,14,undefined,undefined,true)},tap:(ch,x,y)=>ch.beat?ch.beat(x,y):notes(ch,16,x,y,true),loop:[]},
     baraat:{enter:()=>{},tap:(ch,x,y)=>ch.boom&&ch.boom(x,y),loop:[]},
     varmala:{enter:ch=>{if(!ch.shower){const c=sceneCenter(ch);petalBurst(ch,c.x,c.top)}},tap:(ch,x,y)=>ch.shower?ch.shower(x,y):petalBurst(ch,x,y),loop:[]},
-    phere:{enter:ch=>{ch._st=0;step(ch)},tap:ch=>step(ch,true),loop:[[ch=>step(ch,true),800]]},
+    phere:{enter:ch=>{ch._st=0;step(ch)},tap:ch=>step(ch,true),loop:[[ch=>step(ch,true),1200]]},
     dinner:{enter:ch=>{const c=sceneCenter(ch);sparkle(ch,22,c.x,c.y+40,true)},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),260]]}
   };
   let activeCh=null;
@@ -2137,7 +2151,7 @@ addEventListener("scroll",sweep,{passive:true}); addEventListener("resize",sweep
     const steps=still?7:Math.min(7,sec._st||0);
     for(let i=0;i<7;i++){
       const want=i<steps?1:0;
-      show[i]=still?1:want?Math.min(1,show[i]+dt*4.5):Math.max(0,show[i]-dt*4);
+      show[i]=still?1:want?Math.min(1,show[i]+dt*3):Math.max(0,show[i]-dt*2.7);
       const y=H*(.9-i*.128), v=show[i], press=1+(1-v)*.35, now=steps===i+1;
       for(const [x,side] of [[inL,1],[W-inR,-1]]){
         for(const [dx,dy,mirror,late] of [[-.42,.34,false,0],[.42,-.34,true,.35]]){  /* left foot, then right a little higher */
