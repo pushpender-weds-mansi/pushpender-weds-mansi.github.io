@@ -1440,7 +1440,7 @@ if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash
 <footer class="fin">
   <i class="garden" aria-hidden="true"></i>
   <div class="fdiv"><span></span><i>❁</i><span></span></div>
-  <div class="n">Mansi &amp; Pushpender</div>
+  <div class="n">Pushpender &amp; Mansi</div>
   <p class="fd">The Heritage Grand</p>
   <a class="fbtn" href="#rsvp">Kindly RSVP</a>
   <p class="fw">With love, the Rana family</p>
@@ -1467,12 +1467,12 @@ const CONFIG = {
 const INVITE_CODES={"jfg8kd":"engagement","bajwpp":"haldi","98e8xj":"wedding"};
 const INVITED=new Set((new URLSearchParams(location.search).get("i")||"").toLowerCase().split(/[^a-z0-9]+/).map(c=>Object.hasOwn(INVITE_CODES,c)&&INVITE_CODES[c]).filter(Boolean));
 /* Bride's side: add this code to any link, e.g. ?i=98e8xj,w4kp9t
-   The invite then speaks for the Pal family and names the bride and her parents first. */
+   The invite then speaks for the Pal family and names the bride and her parents first, on the opening screens and in the footer. */
 const BRIDE_CODE="w4kp9t";
 if((new URLSearchParams(location.search).get("i")||"").toLowerCase().split(/[^a-z0-9]+/).includes(BRIDE_CODE)){
   const [groomParents,amp,brideParents]=document.querySelectorAll("#families .fam>div");
   groomParents.parentNode.append(brideParents,amp,groomParents);
-  document.querySelectorAll("#gateBtn b, #top h1").forEach(el=>el.innerHTML=el.innerHTML.replace("Pushpender","~").replace("Mansi","Pushpender").replace("~","Mansi"));
+  document.querySelectorAll("#gateBtn b, #top h1, footer.fin .n").forEach(el=>el.innerHTML=el.innerHTML.replace("Pushpender","~").replace("Mansi","Pushpender").replace("~","Mansi"));
   document.querySelectorAll("#rsvp .sub, footer.fin .fw").forEach(el=>el.textContent=el.textContent.replace("Rana","Pal"));
 }
 const GROUP={engagement:"engagement",sangeet:"engagement",haldi:"haldi",baraat:"wedding",varmala:"wedding",phere:"wedding",dinner:"wedding"};
