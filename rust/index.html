@@ -1545,7 +1545,7 @@ intro.addEventListener("click",openGate);
   /* countdown: to the Phere for wedding guests, otherwise to their first event */
   const goal=EVENTS.find(e=>e.id==="phere")||EVENTS[0];
   if(goal.id!=="phere")$("#cd-title").innerHTML='Until the <em class="gold">celebrations begin</em>';
-  $("#cd-note").textContent=`Counting down to the ${NAMES[goal.id]} · ${short(goal.date)}, ${goal.time.replace(" onwards","")}`;
+  $("#cd-note").textContent=`Counting down to the ${NAMES[goal.id]}`;
   const target=new Date(goal.date+"T"+goal.start+":00"+CONFIG.tz).getTime(), p=n=>String(n).padStart(2,"0");
   const tick=()=>{
     const left=Math.max(0,target-Date.now());
