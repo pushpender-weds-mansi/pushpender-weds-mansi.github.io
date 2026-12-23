@@ -929,8 +929,8 @@ footer.fin{padding-bottom:calc(var(--gv) * .25);background:radial-gradient(ellip
 #events .chapter[data-k="sangeet"]{--s:#eaebc6;--m:#c8e0d7;--e:#e7e6c6}  /* sangeet: teal twilight */
 #events .chapter[data-k="baraat"]{--s:#e7e6c6;--m:#f7dab0;--e:#ebe5c0}  /* baraat: apricot */
 #events .chapter[data-k="varmala"]{--s:#ebe5c0;--m:#d2e1b6;--e:#eee3b8}  /* varmala: leaf */
-#events .chapter[data-k="phere"]{--s:#eee3b8;--m:#f3d292;--e:#e1ddbd}  /* phere: sacred-fire gold */
-#events .chapter[data-k="dinner"]{--s:#e1ddbd;--m:#c0d3c6;--e:#d7ddc4}  /* dinner: evening sage */
+#events .chapter[data-k="dinner"]{--s:#eee3b8;--m:#c0d3c6;--e:#e1ddbd}  /* dinner: evening sage */
+#events .chapter[data-k="phere"]{--s:#e1ddbd;--m:#f3d292;--e:#d7ddc4}  /* phere: sacred-fire gold */
 .vsec{background:linear-gradient(180deg,#d7ddc4 0%,#eef0da 14%,#d8ebea 34%,#f6f2da 62%,#dce9c8 86%,#fbf2e0 100%)}
 
 /* events heading in the countdown panel's style */
@@ -943,9 +943,14 @@ footer.fin{padding-bottom:calc(var(--gv) * .25);background:radial-gradient(ellip
 
 /* event details as the same cards */
 .chapter .time{color:#5c7046}
-.chapter .facts{display:grid;grid-template-columns:1.25fr 1fr;gap:0;max-width:480px;margin-top:28px;background:#fffaf0;border:1.5px solid #c9a46a;border-radius:18px;box-shadow:0 0 0 5px #fbf4e6,0 0 0 6px #c9a46a88,0 20px 34px -28px #7d7a4a}
-.chapter .facts .fact{background:none;border:0;border-radius:0;box-shadow:none;margin:0;min-width:0}
-.chapter .facts .fact+.fact{border-left:1px solid #c9a46a66}
+.chapter .facts{display:flex;align-items:stretch;gap:0;max-width:480px;margin-top:20px;padding:10px 0;border-top:1px solid #c9a46a66;border-bottom:1px solid #c9a46a66}
+.chapter .facts .d{width:56px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #c9a46a66;padding-right:12px;box-sizing:content-box;line-height:1;color:#6d7048}
+.chapter .facts .d small{font-size:.54rem;font-weight:500;letter-spacing:.26em;margin-right:-.26em;text-transform:uppercase}
+.chapter .facts .d strong{font-family:var(--serif);font-size:1.6rem;font-weight:500;margin:3px 0 4px}
+.chapter .facts .i{align-self:center;min-width:0;padding-left:16px;font-family:var(--serif);font-size:1.02rem;font-weight:500;line-height:1.35;color:#6d7048;text-align:left}
+.chapter .facts .i b{display:block;font-weight:600}
+/* subtitle under each event heading */
+.chapter .ctext .tag{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.3;color:#6d7048;margin-top:2px}
 .chapter .dress4{max-width:480px;margin-top:28px;padding:30px 18px 20px;text-align:center;background:#fffaf0;border:1.5px solid #c9a46a;border-radius:50% 50% 18px 18px / 42px 42px 18px 18px;box-shadow:0 0 0 5px #fbf4e6,0 0 0 6px #c9a46a88,0 20px 34px -28px #7d7a4a}
 .chapter .dress4::before{display:none}
 .chapter .dress4 .dh,.chapter .dress4 .pal{justify-content:center}
@@ -988,10 +993,6 @@ footer.fin{padding-bottom:calc(var(--gv) * .25);background:radial-gradient(ellip
 #ch-varmala>canvas.rain-live{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #ch-phere>.cin{position:relative;z-index:2}
 #ch-phere>canvas.feet-live{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-@media (max-width:899px){
-  /* room for the footprints: a margin from the screen edge, then the words */
-  #events .chapter#ch-phere{padding-left:40px;padding-right:40px}
-}
 @media (max-width:899px){
   /* keep the cloud's true shape on tall phone sections: two puffs, mostly off-screen */
   #ch-haldi::before,#ch-haldi::after{width:150px;background:url('assets/theme/haldi-smoke.webp') -88px 3%/230px auto no-repeat,url('assets/theme/haldi-smoke.webp') -108px 97%/230px auto no-repeat}
@@ -1048,7 +1049,7 @@ footer.fin{background:linear-gradient(180deg,#fbf2e000 0,#fbf2e0 55%,#fbf2e0)}
 :root{--sg:76px}
 @media (min-width:900px){:root{--sg:96px}}
 #venue,#families,#rsvp,#blessings,#count{padding-top:var(--sg)!important;padding-bottom:var(--sg)!important}
-#events .chapter#ch-dinner{padding-bottom:var(--sg)!important;min-height:0!important}
+#events .chapter#ch-phere{padding-bottom:var(--sg)!important;min-height:0!important}
 footer.fin{padding-top:var(--sg)!important}
 /* the blessing wall already leaves some room under its last note on phones */
 @media (max-width:899px){#blessings{padding-bottom:calc(var(--sg) - 25px)!important}}
@@ -1136,7 +1137,7 @@ footer.fin{padding-top:12px!important}
 #blessings + .seam{margin-top:36px}
 /* Haldi dress code: one quiet line at the right of the time */
 #ch-haldi .time{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;width:100%;max-width:480px}
-.dcode{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:.82em;color:#6d7048}
+.dcode{display:inline-flex;align-items:center;gap:7px;font-size:.82em;color:#6d7048}
 .dcode i{width:13px;height:13px;border-radius:50%;background:#f7c22b;box-shadow:0 0 0 3px #f7c22b33}
 /* music on/off */
 #sndbtn{position:relative;padding:0}
@@ -1161,6 +1162,14 @@ body{background:var(--weave),
 footer.fin{background:transparent}  /* the body lattice carries on behind it */
 /* no blue flash when tapping on phones */
 html{-webkit-tap-highlight-color:transparent}
+/* gentle "scroll" hint in the bottom left corner of the first screen (the music button has the bottom right); it goes once the guest scrolls */
+#scrollHint{position:fixed;left:10px;right:auto;bottom:calc(20px + env(safe-area-inset-bottom));width:44px;height:auto;transform:none;z-index:55;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;font-family:var(--serif);font-style:italic;font-size:1.05rem;font-weight:500;line-height:1.1;letter-spacing:.02em;color:#3f5638;text-shadow:0 0 6px #fffaf3,0 0 3px #fffaf3;opacity:0;animation:none;transition:opacity .6s}
+#scrollHint i{width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+#scrollHint::before{content:"";position:absolute;inset:-14px -12px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#3f563833,#3f563817 55%,#3f563800)}  /* soft shadow behind the word */
+@keyframes nudge{0%,100%{translate:0 -2px}50%{translate:0 4px}}
+body:not(.locked):not(.scrolled) #scrollHint{opacity:1;transition-delay:.8s}
+/* no "back to top" arrow while already at the top, so the music button sits level with the hint */
+body:not(.scrolled) .fab a[href="#top"]{display:none}
 </style>
 <script>
 /* a reload starts again from the top, not where the guest had scrolled to */
@@ -1288,7 +1297,7 @@ if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash
     <img class="gan" src="assets/theme/ganesh-line.webp" alt="Lord Ganesha" width="640" height="529">
     <span class="hi">॥ श्री गणेशाय नमः ॥</span>
     <span class="eyebrow">You are cordially invited</span>
-    <b>Mansi &amp; Pushpender</b>
+    <b>Pushpender &amp; Mansi</b>
     <i id="gateDate"></i>
     <em class="tap">Tap to open the gates</em>
   </button>
@@ -1299,12 +1308,12 @@ if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash
   <i class="garden" aria-hidden="true"></i>
   <div id="petals"></div>
   <div class="arch"><div class="mono"><svg class="couple" viewBox="0 0 300 380" role="img" aria-label="The bride and groom standing hand in hand"><use href="#couple"/></svg></div><div class="ph"></div></div>
-  <h1>Mansi <span>&amp;</span> Pushpender</h1>
+  <h1>Pushpender <span>&amp;</span> Mansi</h1>
   <div class="hero-date" hidden></div>
   <p class="hero-line">Invite you to celebrate their beautiful beginning.</p>
   <p class="hashtag">#MansiKeDilKaPushp</p>
-  <div class="scroll"></div>
 </section>
+<div class="scroll" id="scrollHint" aria-hidden="true"><span>scroll</span><i></i></div>
 
 <!-- EVENTS -->
 <section id="events" class="evs">
@@ -1424,7 +1433,7 @@ if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash
 <footer class="fin">
   <i class="garden" aria-hidden="true"></i>
   <div class="fdiv"><span></span><i>❁</i><span></span></div>
-  <div class="n">Mansi &amp; Pushpender</div>
+  <div class="n">Pushpender &amp; Mansi</div>
   <p class="fd">The Heritage Grand</p>
   <a class="fbtn" href="#rsvp">Kindly RSVP</a>
   <p class="fw">With love, the Rana family</p>
@@ -1451,22 +1460,23 @@ const CONFIG = {
 const INVITE_CODES={"jfg8kd":"engagement","bajwpp":"haldi","98e8xj":"wedding"};
 const INVITED=new Set((new URLSearchParams(location.search).get("i")||"").toLowerCase().split(/[^a-z0-9]+/).map(c=>Object.hasOwn(INVITE_CODES,c)&&INVITE_CODES[c]).filter(Boolean));
 /* Bride's side: add this code to any link, e.g. ?i=98e8xj,w4kp9t
-   The invite then speaks for the Pal family and names the bride's parents first. */
+   The invite then speaks for the Pal family and names the bride and her parents first, on the opening screens and in the footer. */
 const BRIDE_CODE="w4kp9t";
 if((new URLSearchParams(location.search).get("i")||"").toLowerCase().split(/[^a-z0-9]+/).includes(BRIDE_CODE)){
   const [groomParents,amp,brideParents]=document.querySelectorAll("#families .fam>div");
   groomParents.parentNode.append(brideParents,amp,groomParents);
+  document.querySelectorAll("#gateBtn b, #top h1, footer.fin .n").forEach(el=>el.innerHTML=el.innerHTML.replace("Pushpender","~").replace("Mansi","Pushpender").replace("~","Mansi"));
   document.querySelectorAll("#rsvp .sub, footer.fin .fw").forEach(el=>el.textContent=el.textContent.replace("Rana","Pal"));
 }
 const GROUP={engagement:"engagement",sangeet:"engagement",haldi:"haldi",baraat:"wedding",varmala:"wedding",phere:"wedding",dinner:"wedding"};
 const ALL_EVENTS = [
-  {id:"engagement", icon:"💍", day:"21", date:"2027-01-21", start:"20:00", end:"21:00", time:"8:00 PM", title:"Engagement", desc:"Two hearts, two rings and one promise.", venue:"The Heritage Grand"},
-  {id:"sangeet", icon:"🪩", day:"21", date:"2027-01-21", start:"21:00", end:"23:59", time:"9:00 PM onwards", title:"Sangeet & Cocktail", desc:"An evening of music, dance, laughter and unforgettable memories.", venue:"The Heritage Grand"},
-  {id:"haldi",   icon:"🌼", day:"23", date:"2027-01-23", start:"10:00", end:"14:00", time:"10:00 AM onwards", title:"The Phool Haldi Carnival", desc:"Let the celebrations begin with sunshine, laughter, love and haldi.", venue:"The Heritage Grand"},
-  {id:"baraat",  icon:"🐎", day:"23", date:"2027-01-23", start:"19:00", end:"20:00", time:"7:00 PM onwards", title:"Baraat Procession", desc:"The grand groom's arrival — a royal procession of music, flowers and celebration.", venue:"The Heritage Grand"},
+  {id:"engagement", icon:"💍", day:"21", date:"2027-01-21", start:"19:00", end:"21:00", time:"7:00 PM", title:"Engagement", desc:"Two hearts, two rings and one promise.", venue:"The Heritage Grand"},
+  {id:"sangeet", icon:"🪩", day:"21", date:"2027-01-21", start:"21:00", end:"23:59", time:"9:00 PM", title:"Sangeet & Cocktail", desc:"An evening of music, dance, laughter and unforgettable memories.", venue:"The Heritage Grand"},
+  {id:"haldi",   icon:"🌼", day:"23", date:"2027-01-23", start:"10:00", end:"14:00", time:"10:00 AM", title:"Haldi", desc:"A vibrant morning of haldi, petals and joyful traditions.", venue:"The Heritage Grand"},
+  {id:"baraat",  icon:"🐎", day:"23", date:"2027-01-23", start:"19:00", end:"20:00", time:"7:00 PM", title:"Baraat Procession", desc:"Amidst fireworks, beats of the dhol, and royal fanfare, the groom arrives in a grand procession.", venue:"The Heritage Grand"},
   {id:"varmala", icon:"💐", day:"23", date:"2027-01-23", start:"20:00", end:"21:00", time:"8:00 PM", title:"Varmala", desc:"A beautiful beginning to our forever.", venue:"The Heritage Grand"},
-  {id:"phere",   icon:"🔥", day:"23", date:"2027-01-23", start:"21:00", end:"22:00", time:"9:00 PM", title:"Phere", desc:"Seven sacred promises, one beautiful journey together.", venue:"The Heritage Grand"},
-  {id:"dinner",  icon:"🍽️", day:"23", date:"2027-01-23", start:"22:00", end:"23:59", time:"10:00 PM", title:"Dinner", desc:"Join us for an evening of celebration and a delicious dinner.", venue:"The Heritage Grand"},
+  {id:"dinner",  icon:"🍽️", day:"23", date:"2027-01-23", start:"21:00", end:"22:00", time:"9:00 PM", title:"Dinner", desc:"Both families request the pleasure of your company at dinner, to share in the joy of the evening.", venue:"The Heritage Grand"},
+  {id:"phere",   icon:"🔥", day:"23", date:"2027-01-23", start:"22:00", end:"23:59", time:"10:00 PM", title:"Phere", desc:"Seven sacred promises, one beautiful journey together.", venue:"The Heritage Grand"},
 ];
 const EVENTS=ALL_EVENTS.filter(e=>INVITED.has(GROUP[e.id]));
 const DATES=[...new Set(EVENTS.map(e=>e.date))];
@@ -1474,11 +1484,13 @@ const META={engagement:{tint:"#e6f0dc"},haldi:{tint:"#fff0b8"},sangeet:{tint:"#e
 EVENTS.forEach(e=>Object.assign(e,META[e.id]));
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const fmtDate = d => new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const fmtPart = (d,o) => new Date(d+"T00:00:00").toLocaleDateString("en-GB",o), weekDay = (d,w) => fmtPart(d,{weekday:w});
 const toast = m => { const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); };
 const esc = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- Gate ---------- */
 const intro=$("#intro");
+addEventListener("scroll",()=>document.body.classList.toggle("scrolled",scrollY>40),{passive:true});
 function openGate(){
   if(intro.classList.contains("opening"))return;
   intro.classList.add("opening"); document.body.classList.add("entering");
@@ -1526,7 +1538,7 @@ intro.addEventListener("click",openGate);
   /* countdown: to the Phere for wedding guests, otherwise to their first event */
   const goal=EVENTS.find(e=>e.id==="phere")||EVENTS[0];
   if(goal.id!=="phere")$("#cd-title").innerHTML='Until the <em class="gold">celebrations begin</em>';
-  $("#cd-note").textContent=`Counting down to the ${NAMES[goal.id]} · ${short(goal.date)}, ${goal.time.replace(" onwards","")}`;
+  $("#cd-note").textContent=`Counting down to the ${NAMES[goal.id]}`;
   const target=new Date(goal.date+"T"+goal.start+":00"+CONFIG.tz).getTime(), p=n=>String(n).padStart(2,"0");
   const tick=()=>{
     const left=Math.max(0,target-Date.now());
@@ -1666,13 +1678,13 @@ function ics(e){
     <div class="dsteam" style="left:22%;top:47%"><i></i><i></i></div><div class="dsteam" style="left:46%;top:40%"><i></i><i></i><i></i></div><div class="dsteam" style="left:70%;top:47%"><i></i><i></i></div>`;
   /* ---- data ---- */
   const X={
-    engagement:{hi:"सगाई",c1:"#e8f0dc",c2:"#fbe4e0",story:"The couple exchange rings with both families by their side, and the celebrations officially begin.",hint:"Tap for sparkle"},
-    haldi:{hi:"हल्दी",c1:"#fff4c7",c2:"#fde7a0",story:"Turmeric paste is smeared on the couple for glow, good health and good fortune — and then everyone joins in.",hint:"Tap anywhere to throw haldi"},
-    sangeet:{hi:"संगीत",c1:"#efe3f8",c2:"#f9d6ea",story:"An evening where both families sing, dance and bring their best moves. The bride and groom lead the floor — come ready to join.",hint:"Tap to make the music fly"},
-    baraat:{hi:"बारात",c1:"#fde3cf",c2:"#fbcdc3",story:"The groom arrives in a joyful procession of dhol, dance and fireworks, to be welcomed with open arms by the bride's family.",hint:"Tap for fireworks"},
-    varmala:{hi:"जयमाला",c1:"#fbdbe0",c2:"#fde9e3",story:"The couple exchange garlands — a first joyful 'yes' to each other — while flowers rain down. Both families cheer them on.",hint:"Tap for a shower of petals"},
-    phere:{hi:"फेरे",c1:"#ffe6c4",c2:"#fbd2bb",story:"Around the sacred fire, seven steps and seven vows. Agni is the witness to a lifetime together.",hint:"Tap to take the next step"},
-    dinner:{hi:"भोज",c1:"#e3f0e2",c2:"#f4efd2",story:"An evening of celebration and a feast of festive flavours, served with love. Come hungry, leave happy.",hint:"Tap for sparkle"}
+    engagement:{hi:"सगाई",tag:"Sealed with a Ring",c1:"#e8f0dc",c2:"#fbe4e0",story:"The couple exchange rings with both families by their side, and the celebrations officially begin.",hint:"Tap for sparkle"},
+    haldi:{hi:"हल्दी",tag:"The Marigold Mela",c1:"#fff4c7",c2:"#fde7a0",story:"A vibrant morning of haldi, petals and joyful traditions.",hint:"Tap anywhere to throw haldi"},
+    sangeet:{hi:"संगीत",tag:"An Evening of Rhythm",c1:"#efe3f8",c2:"#f9d6ea",story:"An evening where both families sing, dance and bring their best moves. The bride and groom lead the floor — come ready to join.",hint:"Tap to make the music fly"},
+    baraat:{hi:"बारात",tag:"The Groom's Arrival",c1:"#fde3cf",c2:"#fbcdc3",story:"Amidst fireworks, beats of the dhol, and royal fanfare, the groom arrives in a grand procession.",hint:"Tap for fireworks"},
+    varmala:{hi:"जयमाला",tag:"A Floral Promise",c1:"#fbdbe0",c2:"#fde9e3",story:"The couple exchange garlands — a first joyful 'yes' to each other — while flowers rain down. Both families cheer them on.",hint:"Tap for a shower of petals"},
+    phere:{hi:"फेरे",tag:"Forever Begins",c1:"#ffe6c4",c2:"#fbd2bb",story:"Around the sacred fire, seven steps and seven vows. Agni is the witness to a lifetime together.",hint:"Tap to take the next step"},
+    dinner:{hi:"भोज",tag:"A Shared Feast",c1:"#e3f0e2",c2:"#f4efd2",story:"Both families request the pleasure of your company at dinner, to share in the joy of the evening.",hint:"Tap for sparkle"}
   };
   const VOWS=["Nourish one another","Grow in strength","Share prosperity","Build happiness","Care for family","Walk in good health","Stay friends for life"];
   function sceneHTML(id){
@@ -1695,10 +1707,11 @@ function ics(e){
       <div class="ctext">
         <div class="eb rv">Chapter ${String(i+1).padStart(2,"0")}${DATES.length>1?" · "+(e.date===DATES[0]?"Day One":"Day Two"):""}</div>
         <p class="hi rv">${x.hi}</p>
-        <h2 class="rv">${e.title}</h2>
-        <div class="time rv">${e.time}${e.id==="haldi"?`<span class="dcode"><i aria-hidden="true"></i>Dress: shades of yellow</span>`:""}</div>
+        <h2 class="rv">${e.title}</h2>${x.tag?`
+        <p class="tag rv">${x.tag}</p>`:""}
+        ${e.id==="haldi"?`<div class="time rv"><span class="dcode"><i aria-hidden="true"></i>Dress: shades of yellow</span></div>`:""}
         <p class="story rv">${x.story}</p>
-        <div class="facts rv"><div class="fact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c27580" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="1.4" fill="#c27580"/></svg><span><em>Date</em><b>${fmtDate(e.date)}</b></span></div><div class="fact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c27580" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span><em>Venue</em><b>${e.venue}</b></span></div></div>
+        <div class="facts rv"><time class="d" datetime="${e.date}" aria-label="${weekDay(e.date,"long")}, ${fmtDate(e.date)}"><small>${fmtPart(e.date,{month:"short"})}</small><strong>${Number(e.day)}</strong><small>${weekDay(e.date,"short")}</small></time><div class="i"><b>${e.time}</b>${e.venue}</div></div>
         <div class="cacts rv"><a class="btn sm" target="_blank" rel="noopener" href="${mapsUrl(e.venue+", B-12, Lawrence Road, Industrial Area, Britania Chowk, New Delhi - 110035")}">Directions</a><button class="btn sm" type="button" data-ics="${e.id}">+ Add to calendar</button></div>
         <div class="tapnote">✦ ${x.hint}</div>
       </div>
@@ -1747,13 +1760,13 @@ function ics(e){
     v.textContent=n===0?"Seven steps · Seven vows":n<=7?`Step ${n} · ${VOWS[n-1]}`:"Together, forever 💍"; }
   /* ---- per-chapter behaviours ---- */
   const B={
-    engagement:{enter:ch=>{const c=sceneCenter(ch);sparkle(ch,22,c.x,c.y+40,true)},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),420]]},
+    engagement:{enter:()=>{},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),420]]},
     haldi:{enter:ch=>{const c=sceneCenter(ch);haldi(ch,c.x,c.y)},tap:(ch,x,y)=>haldi(ch,x,y),loop:[[ch=>petal(ch,["#f6c445","#fbd58b","#f9b95a","#fde9a0"]),700]]},
     sangeet:{enter:ch=>{if(!ch.beat)notes(ch,14,undefined,undefined,true)},tap:(ch,x,y)=>ch.beat?ch.beat(x,y):notes(ch,16,x,y,true),loop:[]},
     baraat:{enter:()=>{},tap:(ch,x,y)=>ch.boom&&ch.boom(x,y),loop:[]},
     varmala:{enter:ch=>{if(!ch.shower){const c=sceneCenter(ch);petalBurst(ch,c.x,c.top)}},tap:(ch,x,y)=>ch.shower?ch.shower(x,y):petalBurst(ch,x,y),loop:[]},
     phere:{enter:ch=>{ch._st=0;step(ch)},tap:ch=>step(ch,true),loop:[[ch=>step(ch,true),1200]]},
-    dinner:{enter:ch=>{const c=sceneCenter(ch);sparkle(ch,22,c.x,c.y+40,true)},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),260]]}
+    dinner:{enter:()=>{},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),260]]}
   };
   let activeCh=null;
   function setActive(ch){
@@ -1918,7 +1931,7 @@ const THEMES=ALL_THEMES.filter(t=>INVITED.has(t.name.toLowerCase()));
   let cur=null, auto=true;
   $("#vdates").style.gridTemplateColumns=`repeat(${THEMES.length||1},1fr)`;
   $("#vdates").hidden=wrap.hidden=!THEMES.length;
-  $("#vsub").textContent=THEMES.length>1?`One venue, ${["two","three"][THEMES.length-2]} celebrations — decorated afresh for every occasion. Tap a date, or the scene, to see it transform.`:"One beautiful venue for our celebration.";
+  $("#vsub").textContent=THEMES.length>1?`${["Both","All three"][THEMES.length-2]} celebrations will be held at the same venue. Select a date or the illustration to view the setting for each occasion.`:"The celebration will be held at the following venue.";
   function setTheme(id,user){
     if(user)auto=false; if(id===cur)return; cur=id; wrap.dataset.theme=id; const t=THEMES.find(x=>x.id===id);
     body.querySelectorAll(".vd").forEach(b=>b.classList.toggle("on",b.dataset.t===id));
@@ -2185,7 +2198,7 @@ addEventListener("scroll",sweep,{passive:true}); addEventListener("resize",sweep
   const size=()=>{ const d=Math.min(devicePixelRatio||1,1.5); W=sec.clientWidth; H=sec.clientHeight; cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); draw(0); };
   function draw(dt){
     g.clearRect(0,0,W,H);
-    const small=W<900, fw=small?11:23, fh=fw*2, inL=small?23:96, inR=small?23:66;
+    const small=W<900, fw=small?9:23, fh=fw*2, inL=small?10:96, inR=small?10:66;  /* phones: the prints stay inside the side margin */
     const steps=still?7:Math.min(7,sec._st||0);
     for(let i=0;i<7;i++){
       const want=i<steps;
