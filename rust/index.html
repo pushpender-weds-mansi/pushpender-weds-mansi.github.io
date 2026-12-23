@@ -942,12 +942,14 @@ footer.fin{padding-bottom:calc(var(--gv) * .25);background:radial-gradient(ellip
 
 /* event details as the same cards */
 .chapter .time{color:#8e3915}
-.chapter .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;max-width:480px;margin-top:28px;background:#fffaf0;border:1.5px solid #c9a46a;border-radius:18px;box-shadow:0 0 0 5px #fbf4e6,0 0 0 6px #c9a46a88,0 20px 34px -28px #7d7a4a}
-.chapter .facts .fact{background:none;border:0;border-radius:0;box-shadow:none;margin:0;min-width:0}
-.chapter .facts .fact+.fact{border-left:1px solid #c9a46a66}
+.chapter .facts{display:flex;align-items:stretch;gap:0;max-width:480px;margin-top:20px;padding:10px 0;border-top:1px solid #c9a46a66;border-bottom:1px solid #c9a46a66}
+.chapter .facts .d{width:56px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #c9a46a66;padding-right:12px;box-sizing:content-box;line-height:1;color:#8c3a17}
+.chapter .facts .d small{font-size:.54rem;font-weight:500;letter-spacing:.26em;margin-right:-.26em;text-transform:uppercase}
+.chapter .facts .d strong{font-family:var(--serif);font-size:1.6rem;font-weight:500;margin:3px 0 4px}
+.chapter .facts .i{align-self:center;min-width:0;padding-left:16px;font-family:var(--serif);font-size:1.02rem;font-weight:500;line-height:1.35;color:#8c3a17;text-align:left}
+.chapter .facts .i b{display:block;font-weight:600}
 /* subtitle under each event heading */
 .chapter .ctext .tag{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.3;color:#a0502c;margin-top:2px}
-@media (max-width:340px){.chapter .facts .fact{padding-left:8px;padding-right:4px;gap:6px}}  /* narrowest phones: the date stays on one line */
 .chapter .dress4{max-width:480px;margin-top:28px;padding:30px 18px 20px;text-align:center;background:#fffaf0;border:1.5px solid #c9a46a;border-radius:50% 50% 18px 18px / 42px 42px 18px 18px;box-shadow:0 0 0 5px #fbf4e6,0 0 0 6px #c9a46a88,0 20px 34px -28px #7d7a4a}
 .chapter .dress4::before{display:none}
 .chapter .dress4 .dh,.chapter .dress4 .pal{justify-content:center}
@@ -1134,7 +1136,7 @@ footer.fin{padding-top:12px!important}
 #blessings + .seam{margin-top:36px}
 /* Haldi dress code: one quiet line at the right of the time */
 #ch-haldi .time{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;width:100%;max-width:480px}
-.dcode{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:.82em;color:#8c3a17}
+.dcode{display:inline-flex;align-items:center;gap:7px;font-size:.82em;color:#8c3a17}
 .dcode i{width:13px;height:13px;border-radius:50%;background:#f7c22b;box-shadow:0 0 0 3px #f7c22b33}
 /* music on/off */
 #sndbtn{position:relative;padding:0}
@@ -1475,9 +1477,9 @@ if((new URLSearchParams(location.search).get("i")||"").toLowerCase().split(/[^a-
 const GROUP={engagement:"engagement",sangeet:"engagement",haldi:"haldi",baraat:"wedding",varmala:"wedding",phere:"wedding",dinner:"wedding"};
 const ALL_EVENTS = [
   {id:"engagement", icon:"💍", day:"21", date:"2027-01-21", start:"19:00", end:"21:00", time:"7:00 PM", title:"Engagement", desc:"Two hearts, two rings and one promise.", venue:"The Heritage Grand"},
-  {id:"sangeet", icon:"🪩", day:"21", date:"2027-01-21", start:"21:00", end:"23:59", time:"9:00 PM onwards", title:"Sangeet & Cocktail", desc:"An evening of music, dance, laughter and unforgettable memories.", venue:"The Heritage Grand"},
-  {id:"haldi",   icon:"🌼", day:"23", date:"2027-01-23", start:"10:00", end:"14:00", time:"10:00 AM onwards", title:"Haldi", desc:"A vibrant morning of haldi, petals and joyful traditions.", venue:"The Heritage Grand"},
-  {id:"baraat",  icon:"🐎", day:"23", date:"2027-01-23", start:"19:00", end:"20:00", time:"7:00 PM onwards", title:"Baraat Procession", desc:"Amidst fireworks, beats of the dhol, and royal fanfare, the groom arrives in a grand procession.", venue:"The Heritage Grand"},
+  {id:"sangeet", icon:"🪩", day:"21", date:"2027-01-21", start:"21:00", end:"23:59", time:"9:00 PM", title:"Sangeet & Cocktail", desc:"An evening of music, dance, laughter and unforgettable memories.", venue:"The Heritage Grand"},
+  {id:"haldi",   icon:"🌼", day:"23", date:"2027-01-23", start:"10:00", end:"14:00", time:"10:00 AM", title:"Haldi", desc:"A vibrant morning of haldi, petals and joyful traditions.", venue:"The Heritage Grand"},
+  {id:"baraat",  icon:"🐎", day:"23", date:"2027-01-23", start:"19:00", end:"20:00", time:"7:00 PM", title:"Baraat Procession", desc:"Amidst fireworks, beats of the dhol, and royal fanfare, the groom arrives in a grand procession.", venue:"The Heritage Grand"},
   {id:"varmala", icon:"💐", day:"23", date:"2027-01-23", start:"20:00", end:"21:00", time:"8:00 PM", title:"Varmala", desc:"A beautiful beginning to our forever.", venue:"The Heritage Grand"},
   {id:"dinner",  icon:"🍽️", day:"23", date:"2027-01-23", start:"21:00", end:"22:00", time:"9:00 PM", title:"Dinner", desc:"Both families request the pleasure of your company at dinner, to share in the joy of the evening.", venue:"The Heritage Grand"},
   {id:"phere",   icon:"🔥", day:"23", date:"2027-01-23", start:"22:00", end:"23:59", time:"10:00 PM", title:"Phere", desc:"Seven sacred promises, one beautiful journey together.", venue:"The Heritage Grand"},
@@ -1488,6 +1490,7 @@ const META={engagement:{tint:"#f1e4db"},haldi:{tint:"#fff0b8"},sangeet:{tint:"#e
 EVENTS.forEach(e=>Object.assign(e,META[e.id]));
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const fmtDate = d => new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const fmtPart = (d,o) => new Date(d+"T00:00:00").toLocaleDateString("en-GB",o), weekDay = (d,w) => fmtPart(d,{weekday:w});
 const toast = m => { const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); };
 const esc = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -1712,9 +1715,9 @@ function ics(e){
         <p class="hi rv">${x.hi}</p>
         <h2 class="rv">${e.title}</h2>${x.tag?`
         <p class="tag rv">${x.tag}</p>`:""}
-        <div class="time rv">${e.time}${e.id==="haldi"?`<span class="dcode"><i aria-hidden="true"></i>Dress: shades of yellow</span>`:""}</div>
+        ${e.id==="haldi"?`<div class="time rv"><span class="dcode"><i aria-hidden="true"></i>Dress: shades of yellow</span></div>`:""}
         <p class="story rv">${x.story}</p>
-        <div class="facts rv"><div class="fact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c27580" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="1.4" fill="#c27580"/></svg><span><em>Date</em><b>${fmtDate(e.date)}</b></span></div><div class="fact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c27580" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span><em>Venue</em><b>${e.venue}</b></span></div></div>
+        <div class="facts rv"><time class="d" datetime="${e.date}" aria-label="${weekDay(e.date,"long")}, ${fmtDate(e.date)}"><small>${fmtPart(e.date,{month:"short"})}</small><strong>${Number(e.day)}</strong><small>${weekDay(e.date,"short")}</small></time><div class="i"><b>${e.time}</b>${e.venue}</div></div>
         <div class="cacts rv"><a class="btn sm" target="_blank" rel="noopener" href="${mapsUrl(e.venue+", Britannia Chowk, New Delhi 110035")}">Directions</a><button class="btn sm" type="button" data-ics="${e.id}">+ Add to calendar</button></div>
         <div class="tapnote">✦ ${x.hint}</div>
       </div>
@@ -1763,13 +1766,13 @@ function ics(e){
     v.textContent=n===0?"Seven steps · Seven vows":n<=7?`Step ${n} · ${VOWS[n-1]}`:"Together, forever 💍"; }
   /* ---- per-chapter behaviours ---- */
   const B={
-    engagement:{enter:ch=>{const c=sceneCenter(ch);sparkle(ch,22,c.x,c.y+40,true)},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),420]]},
+    engagement:{enter:()=>{},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),420]]},
     haldi:{enter:ch=>{const c=sceneCenter(ch);haldi(ch,c.x,c.y)},tap:(ch,x,y)=>haldi(ch,x,y),loop:[[ch=>petal(ch,["#f6c445","#fbd58b","#f9b95a","#fde9a0"]),700]]},
     sangeet:{enter:ch=>{if(!ch.beat)notes(ch,14,undefined,undefined,true)},tap:(ch,x,y)=>ch.beat?ch.beat(x,y):notes(ch,16,x,y,true),loop:[]},
     baraat:{enter:()=>{},tap:(ch,x,y)=>ch.boom&&ch.boom(x,y),loop:[]},
     varmala:{enter:ch=>{if(!ch.shower){const c=sceneCenter(ch);petalBurst(ch,c.x,c.top)}},tap:(ch,x,y)=>ch.shower?ch.shower(x,y):petalBurst(ch,x,y),loop:[]},
     phere:{enter:ch=>{ch._st=0;step(ch)},tap:ch=>step(ch,true),loop:[[ch=>step(ch,true),1200]]},
-    dinner:{enter:ch=>{const c=sceneCenter(ch);sparkle(ch,22,c.x,c.y+40,true)},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),260]]}
+    dinner:{enter:()=>{},tap:(ch,x,y)=>sparkle(ch,24,x,y,true),loop:[[ch=>sparkle(ch,1),260]]}
   };
   let activeCh=null;
   function setActive(ch){
