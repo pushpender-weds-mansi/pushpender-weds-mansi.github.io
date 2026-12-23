@@ -1172,6 +1172,7 @@ html{-webkit-tap-highlight-color:transparent}
 /* gentle "scroll" hint in the bottom left corner of the first screen (the music button has the bottom right); it goes once the guest scrolls */
 #scrollHint{position:fixed;left:10px;right:auto;bottom:calc(20px + env(safe-area-inset-bottom));width:44px;height:auto;transform:none;z-index:55;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;font-family:var(--serif);font-style:italic;font-size:1.05rem;font-weight:500;line-height:1.1;letter-spacing:.02em;color:#8a3a18;text-shadow:0 0 6px #fbf3ec,0 0 3px #fbf3ec;opacity:0;animation:none;transition:opacity .6s}
 #scrollHint i{width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+#scrollHint::before{content:"";position:absolute;inset:-14px -12px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#8a3a1833,#8a3a1817 55%,#8a3a1800)}  /* soft shadow behind the word */
 @keyframes nudge{0%,100%{translate:0 -2px}50%{translate:0 4px}}
 body:not(.locked):not(.scrolled) #scrollHint{opacity:1;transition-delay:.8s}
 /* no "back to top" arrow while already at the top, so the music button sits level with the hint */
